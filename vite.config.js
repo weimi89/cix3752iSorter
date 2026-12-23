@@ -4,12 +4,16 @@ import vuetify from 'vite-plugin-vuetify'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { fileURLToPath, URL } from 'node:url'
+import { createHash } from 'node:crypto'
 
 // 瀏覽器開發：Vite 代理 /api 與 /events 到後端；桌面模式（tauri dev）前端會直接打後端位址，不經代理
 const BACKEND = process.env.CIX_BACKEND || 'http://127.0.0.1:18090'
 const host = process.env.TAURI_DEV_HOST
 
 export default defineConfig({
+  // 預先打包的暫存依專案資料夾路徑各用一份：各工作目錄的 node_modules 連到同一份，共用暫存時
+  // 會互相蓋掉，前端出現 504（Outdated Optimize Dep）或整頁空白。必須留在 node_modules 裡，才不會進版控。
+  cacheDir: `node_modules/.vite-${createHash('sha1').update(import.meta.dirname).digest('hex').slice(0, 8)}`,
   clearScreen: false,
   plugins: [
     vue(),
