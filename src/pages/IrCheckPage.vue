@@ -134,12 +134,16 @@ const setBlock = async block => {
     <VDialog v-model="detail.open" max-width="560">
       <VCard>
         <VCardTitle class="d-flex align-center">
-          <span>{{ $t('page.ir.detailTitle', { n: (detail.m2 ?? 0) + 1 }) }}</span>
-          <VChip size="small" :color="statusMeta[detail.status].color" variant="tonal" label class="ms-3">{{ $t(statusMeta[detail.status].key) }}</VChip>
+          <span>{{ $t('page.ir.detailHeader') }}</span>
           <VSpacer />
+          <VBtn icon variant="text" :title="$t('common.reload')" :aria-label="$t('common.reload')" :loading="detail.loading" @click="loadDetail"><VIcon icon="tabler-refresh" /></VBtn>
           <VBtn icon variant="text" @click="detail.open = false"><VIcon icon="tabler-x" /></VBtn>
         </VCardTitle>
         <VCardText>
+          <div class="d-flex align-center ga-2 mb-3">
+            <span class="text-body-large">{{ $t('page.ir.detailTitle', { n: (detail.m2 ?? 0) + 1 }) }}</span>
+            <VChip size="small" :color="statusMeta[detail.status].color" variant="tonal" label>{{ $t(statusMeta[detail.status].key) }}</VChip>
+          </div>
           <VProgressLinear v-if="detail.loading" indeterminate class="mb-3" />
           <VAlert v-if="detail.error" type="error" variant="tonal" density="compact" class="mb-3">{{ detail.error }}</VAlert>
           <template v-if="detail.irNum">
@@ -158,8 +162,7 @@ const setBlock = async block => {
             </div>
           </template>
         </VCardText>
-        <VCardActions class="px-4 pb-4 flex-wrap ga-2">
-          <VBtn variant="outlined" :loading="detail.loading" @click="loadDetail"><VIcon icon="tabler-refresh" size="16" class="me-1" />{{ $t('common.reload') }}</VBtn>
+        <VCardActions class="px-4 pb-4 ga-2">
           <VSpacer />
           <VBtn color="error" variant="tonal" :loading="blocking" @click="setBlock(true)"><VIcon icon="tabler-eye-off" size="16" class="me-1" />{{ $t('page.ir.block') }}</VBtn>
           <VBtn color="success" variant="tonal" :loading="blocking" @click="setBlock(false)"><VIcon icon="tabler-eye" size="16" class="me-1" />{{ $t('page.ir.unblock') }}</VBtn>

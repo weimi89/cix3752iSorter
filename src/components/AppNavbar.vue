@@ -99,7 +99,7 @@ const deviceChips = computed(() => [
 
     <VDialog v-model="remoteDialog" max-width="440">
       <VCard>
-        <VCardTitle class="d-flex align-center ga-2 pt-4 px-5">
+        <VCardTitle class="d-flex align-center ga-2">
           <VIcon icon="tabler-device-mobile" size="20" color="info" />
           {{ $t('navbar.remote') }}
         </VCardTitle>

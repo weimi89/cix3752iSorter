@@ -525,7 +525,7 @@ onMounted(load)
 
     <VDialog v-model="resetDialog" max-width="420">
       <VCard>
-        <VCardTitle>{{ $t('page.settings.resetSorter') }}</VCardTitle>
+        <VCardTitle class="d-flex align-center">{{ $t('page.settings.resetSorter') }}</VCardTitle>
         <VCardText>{{ $t('page.settings.resetSorterConfirm') }}</VCardText>
         <VCardActions>
           <VSpacer />

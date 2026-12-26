@@ -79,6 +79,19 @@
   border: none !important;
 }
 
+// 彈窗標題列統一 56px 高；左側留白有圖示 16px、沒圖示 24px。只管彈窗最外層那張卡片的標題。
+// 頁面上的彈窗標題不要再寫 px-／pt-／py-，否則高度與留白又變回各頁自己湊。
+// 標題寫固定短句；條碼、格口這類長度不固定的字放內容第一行，放標題會在手機折成兩行。
+.v-dialog > .v-overlay__content > .v-card > .v-card-title {
+  min-block-size: 56px;
+  padding-block: 0;
+  padding-inline: 24px 16px;
+
+  &:has(> .v-icon:first-child) {
+    padding-inline-start: 16px;
+  }
+}
+
 .v-table {
   th {
     font-size: .9375rem;

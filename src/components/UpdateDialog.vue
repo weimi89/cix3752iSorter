@@ -10,7 +10,7 @@ const stageText = computed(() => ({ downloading: 'updater.downloading', installi
 <template>
   <VDialog v-model="model" max-width="480" persistent>
     <VCard>
-      <VCardTitle class="d-flex align-center px-4 py-3 bg-grey-300">
+      <VCardTitle class="d-flex align-center bg-grey-300">
         <VIcon icon="tabler-arrow-up-circle" color="warning" class="me-2" />
         {{ $t('updater.title') }}
       </VCardTitle>
@@ -27,7 +27,7 @@ const stageText = computed(() => ({ downloading: 'updater.downloading', installi
         <div v-if="isDownloading" class="text-body-small text-medium-emphasis mt-1">{{ $t(stageText) }}<template v-if="stage === 'downloading'"> {{ downloadProgress }}%</template></div>
         <VAlert v-if="lastError" type="error" variant="tonal" density="compact" class="mt-3">{{ lastError }}</VAlert>
       </VCardText>
-      <VCardActions class="px-4 pb-4 flex-wrap ga-2">
+      <VCardActions class="px-4 pb-4 ga-2">
         <VSpacer />
         <VBtn variant="text" :disabled="isDownloading" @click="() => { model = false; dismissUpdate() }">{{ $t('updater.later') }}</VBtn>
         <VBtn color="warning" variant="flat" :loading="isDownloading" :disabled="isDownloading" @click="downloadAndInstall"><VIcon icon="tabler-download" size="16" class="me-1" />{{ $t('updater.install') }}</VBtn>

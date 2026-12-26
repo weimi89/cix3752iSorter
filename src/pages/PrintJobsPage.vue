@@ -105,11 +105,11 @@ onMounted(async () => {
       <VCard>
         <VCardTitle class="d-flex align-center">
           <span>{{ $t('print.previewTitle') }}</span>
-          <span v-if="preview.job" class="text-body-medium text-medium-emphasis ms-3">{{ preview.job.chute_code }} · {{ preview.job.barcode }}</span>
           <VSpacer />
           <VBtn icon variant="text" @click="preview.open = false"><VIcon icon="tabler-x" /></VBtn>
         </VCardTitle>
         <VCardText class="text-center">
+          <div v-if="preview.job" class="text-body-medium text-medium-emphasis text-break mb-3">{{ preview.job.chute_code }} · {{ preview.job.barcode }}</div>
           <VAlert v-if="preview.error" type="warning" variant="tonal" density="compact">{{ preview.error }}</VAlert>
           <!-- 桌面視窗用 <img> 直接載後台網址會被跨站防護擋成 403，經由 ProtectedImg 先抓回來 -->
           <ProtectedImg v-else :src="preview.src" :alt="$t('print.previewTitle')" class="label-preview" @error="previewFailed" />
